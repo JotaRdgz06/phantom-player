@@ -20,6 +20,8 @@
 
         <button id="siguiente">Siguiente canción</button>
 
+        <button id="pausar">▶</button>
+
         <p>Reproduciendo ahora: <span id="reproduciendoAhora"></span></p>
         <section>
             <h2>Canciones agregadas: </h2>
@@ -34,6 +36,7 @@
             let urlActual = null;
             const botonSiguiente = document.querySelector("#siguiente");
             const botonAnterior = document.querySelector("#anterior");
+            const botonPausarOContinuar = document.querySelector("#pausar");
             
             contenido.addEventListener("change", function(){
                 const playListVacia = playlist.length === 0;
@@ -107,6 +110,23 @@
                     }
                 }
             }
+            botonPausarOContinuar.addEventListener("click", function(){
+                if (playlist.length !== 0) {
+                    if (audioActual.paused){
+                        audioActual.play().catch(function (error) {
+                            console.log("play falló: " + error.name);
+                        });
+                    } else {
+                        audioActual.pause();
+                    }
+                }
+            })
+            audioActual.addEventListener("pause", function(){
+                botonPausarOContinuar.textContent = "▶"
+            })
+            audioActual.addEventListener("play", function(){
+                botonPausarOContinuar.textContent = "⏸"
+            })
         </script>
     </body>
 </html>
