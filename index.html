@@ -22,7 +22,7 @@
 
         <button id="pausar">▶</button>
 
-        <input type="range" id="deslizador" min="0" max="100" value="0">
+        <input type="range" id="deslizador" min="0" value="0">
 
         <p>Reproduciendo ahora: <span id="reproduciendoAhora"></span></p>
         <section>
@@ -39,6 +39,7 @@
             const botonSiguiente = document.querySelector("#siguiente");
             const botonAnterior = document.querySelector("#anterior");
             const botonPausarOContinuar = document.querySelector("#pausar");
+            const deslizador = document.querySelector("#deslizador");
             
             contenido.addEventListener("change", function(){
                 const playListVacia = playlist.length === 0;
@@ -130,10 +131,11 @@
                 botonPausarOContinuar.textContent = "⏸"
             })
 
-            const deslizador = document.querySelector("#deslizador");
-            audioActual.addEventListener("timeupdate", function(){
-                console.log("segundo actual: " + audioActual.currentTime + "\nDuración de la canción: " + audioActual.duration);
+            audioActual.addEventListener("loadedmetadata", function(){
                 deslizador.max = audioActual.duration;
+            })
+
+            audioActual.addEventListener("timeupdate", function(){
                 deslizador.value = audioActual.currentTime;
             })
         </script>
