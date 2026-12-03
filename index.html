@@ -22,6 +22,8 @@
 
         <button id="pausar">▶</button>
 
+        <input type="range" id="deslizador" min="0" max="100" value="0">
+
         <p>Reproduciendo ahora: <span id="reproduciendoAhora"></span></p>
         <section>
             <h2>Canciones agregadas: </h2>
@@ -126,6 +128,13 @@
             })
             audioActual.addEventListener("play", function(){
                 botonPausarOContinuar.textContent = "⏸"
+            })
+
+            const deslizador = document.querySelector("#deslizador");
+            audioActual.addEventListener("timeupdate", function(){
+                console.log("segundo actual: " + audioActual.currentTime + "\nDuración de la canción: " + audioActual.duration);
+                deslizador.max = audioActual.duration;
+                deslizador.value = audioActual.currentTime;
             })
         </script>
     </body>
