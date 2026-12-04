@@ -138,6 +138,11 @@
             audioActual.addEventListener("timeupdate", function(){
                 deslizador.value = audioActual.currentTime;
             })
+            deslizador.addEventListener("change", function() {
+                if (playlist.length !== 0) {
+                    audioActual.currentTime = deslizador.value;
+                }
+            })
         </script>
     </body>
 </html>
