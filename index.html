@@ -24,6 +24,8 @@
 
         <input type="range" id="deslizador" min="0" value="0" step="any">
 
+        <p>Volumen: <input type="range" id="volumen" min="0" max="1" value="1" step="any"></p>
+
         <p>Reproduciendo ahora: <span id="reproduciendoAhora"></span></p>
         <section>
             <h2>Canciones agregadas: </h2>
@@ -41,6 +43,7 @@
             const botonPausarOContinuar = document.querySelector("#pausar");
             const deslizador = document.querySelector("#deslizador");
             let editandoCancion = false;
+            const volumen = document.querySelector("#volumen");
             
             contenido.addEventListener("change", function(){
                 const playListVacia = playlist.length === 0;
@@ -150,6 +153,9 @@
                 if (playlist.length !== 0) {
                     audioActual.currentTime = deslizador.value;
                 }
+            })
+            volumen.addEventListener("input", function(){
+                audioActual.volume = volumen.value * volumen.value;
             })
         </script>
     </body>
