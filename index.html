@@ -40,6 +40,7 @@
             const botonAnterior = document.querySelector("#anterior");
             const botonPausarOContinuar = document.querySelector("#pausar");
             const deslizador = document.querySelector("#deslizador");
+            let editandoCancion = false;
             
             contenido.addEventListener("change", function(){
                 const playListVacia = playlist.length === 0;
@@ -134,9 +135,16 @@
             audioActual.addEventListener("loadedmetadata", function(){
                 deslizador.max = audioActual.duration;
             })
-
             audioActual.addEventListener("timeupdate", function(){
-                deslizador.value = audioActual.currentTime;
+                if (!editandoCancion){
+                    deslizador.value = audioActual.currentTime;
+                }
+            })
+            deslizador.addEventListener("pointerdown", function() {
+                editandoCancion = true;
+            })
+            deslizador.addEventListener("pointerup", function() {
+                editandoCancion = false;
             })
             deslizador.addEventListener("change", function() {
                 if (playlist.length !== 0) {
